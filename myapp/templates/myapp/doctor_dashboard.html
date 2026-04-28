@@ -1,0 +1,33 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h2>Doctor Dashboard – Dr. {{ user.get_full_name }}</h2>
+<p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+
+<div class="card mt-4">
+    <div class="card-header bg-success text-white">Confirmed Appointments</div>
+    <div class="card-body">
+        {% if appointments %}
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>Patient</th><th>Date</th><th>Time</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                {% for apt in appointments %}
+                    <tr>
+                        <td>{{ apt.patient.user.get_full_name }}</td>
+                        <td>{{ apt.date }}</td>
+                        <td>{{ apt.time }}</td>
+                        <td>
+                            <a href="{% url 'add_prescription' apt.id %}" class="btn btn-sm btn-primary">Add Prescription</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No confirmed appointments.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

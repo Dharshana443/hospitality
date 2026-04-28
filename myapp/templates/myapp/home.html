@@ -1,0 +1,14 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<div class="text-center">
+  <h1 class="display-4">Welcome to E-Hospitality</h1>
+  <p class="lead">Your complete healthcare management solution</p>
+  <hr class="my-4">
+  <p>Manage appointments, medical records, prescriptions, and billing in one place.</p>
+  <div class="mt-4">
+    <a class="btn btn-primary btn-lg" href="{% url 'register' %}" role="button">Register as Patient</a>
+    <a class="btn btn-success btn-lg" href="{% url 'login' %}" role="button">Login</a>
+  </div>
+</div>
+{% endblock %}

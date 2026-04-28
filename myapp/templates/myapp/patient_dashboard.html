@@ -1,0 +1,54 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h2>Patient Dashboard</h2>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">Your Appointments</div>
+            <div class="card-body">
+                {% if appointments %}
+                    <ul class="list-group">
+                    {% for apt in appointments %}
+                        <li class="list-group-item">
+                            {{ apt.date }} {{ apt.time }} – Dr. {{ apt.doctor.user.get_full_name }} ({{ apt.status }})
+                            {% if apt.status == 'pending' %}
+                                <a href="{% url 'cancel_appointment' apt.id %}" class="btn btn-sm btn-danger float-end">Cancel</a>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No appointments yet.</p>
+                {% endif %}
+                <a href="{% url 'book_appointment' %}" class="btn btn-primary mt-3">Book New Appointment</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">Medical Records</div>
+            <div class="card-body">
+                {% for record in medical_records %}
+                    <h5>{{ record.date }} – {{ record.doctor.user.get_full_name }}</h5>
+                    <p><strong>Diagnosis:</strong> {{ record.diagnosis }}</p>
+                    <p><strong>Prescription:</strong> {{ record.prescription }}</p>
+                    <hr>
+                {% empty %}
+                    <p>No medical records found.</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-header bg-warning">Billing History</div>
+            <div class="card-body">
+                {% for bill in bills %}
+                    <p>Amount: ${{ bill.amount }} – {% if bill.paid %}Paid{% else %}Pending{% endif %}</p>
+                {% empty %}
+                    <p>No bills available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
